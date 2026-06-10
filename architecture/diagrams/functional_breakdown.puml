@@ -1,0 +1,31 @@
+@startwbs functional_breakdown
+* Tic-Tac-Toe
+** Game Controller
+***_ F-1  Run game session (entry point)
+***_ F-2  Set up new game
+***_ F-3  Choose starting player at random
+***_ F-4  Run turn loop
+***_ F-5  Manage replay loop
+** CLI
+***_ F-6  Prompt for difficulty
+***_ F-7  Render board (highlight cursor cell)
+***_ F-8  Read player move (interactive cursor input)
+***_ F-9  Announce result
+***_ F-10  Prompt for replay
+***_ F-21  Move cursor with arrow keys
+***_ F-22  Confirm cell with spacebar
+***_ F-23  Highlight cursor cell
+** Board
+***_ F-11  Create / reset board
+***_ F-12  Place mark on cell
+***_ F-13  Read board state
+***_ F-14  List empty cells
+** Rules
+***_ F-15  Validate move legality
+***_ F-16  Detect winner
+***_ F-17  Detect draw
+** AI Opponent
+***_ F-18  Select computer move (by difficulty)
+***_ F-19  Pick random move (easy)
+***_ F-20  Compute minimax move (hard)
+@endwbs

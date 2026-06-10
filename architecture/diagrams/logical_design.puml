@@ -1,0 +1,24 @@
+@startuml logical_design
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Player" as PL
+
+package "Tic-Tac-Toe (System)" {
+    [Game Controller] <<4>> as GC
+    [CLI] <<1>> as CLI
+    [Rules] <<2>> as RUL
+    [AI Opponent] <<2>> as AI
+    [Board] <<1>> as BRD
+}
+
+PL --> GC : "starts game"
+PL --> CLI : "enters difficulty, moves, replay"
+CLI --> PL : "renders board, prompts, results"
+
+GC --> CLI : "prompts, renders board, announces"
+GC --> BRD : "init, apply move"
+GC --> RUL : "check win/draw/legality"
+GC --> AI : "request move"
+AI --> RUL : "evaluates positions"
+@enduml

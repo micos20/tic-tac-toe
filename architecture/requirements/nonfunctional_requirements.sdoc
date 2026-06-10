@@ -7,3 +7,82 @@ OPTIONS:
 
 [GRAMMAR]
 IMPORT_FROM_FILE: @grammar
+
+[REQUIREMENT]
+MID: 1a6eca7ed2974f8fa9d5c5c665def8f9
+UID: NFU-1
+TITLE: Cross-platform portability
+STATUS: DRAFT
+STATEMENT: >>>
+The system shall run on Linux, Windows, and macOS using a standard Python 3 installation, and the interactive arrow-key and spacebar input shall work on all three platforms.
+<<<
+ACCEPTANCE_CRITERIA: >>>
+The game launches and is fully playable on Linux, Windows, and macOS with no platform-specific setup; cursor navigation and cell confirmation behave identically on each.
+<<<
+MEANS_OF_COMPLIANCE: >>>
+Raw single-keypress reading is abstracted behind a platform-neutral helper that uses msvcrt on Windows and termios/tty on Linux and macOS; all other code is platform-independent standard Python.
+<<<
+FUNCTIONS: F-8, F-21, F-22
+
+[REQUIREMENT]
+MID: 1a193c8b121d45de833bc6e3864e8041
+UID: NFU-2
+TITLE: Standard-library only
+STATUS: DRAFT
+STATEMENT: >>>
+The system shall be implemented using only the Python standard library, requiring no third-party packages to install or run.
+<<<
+ACCEPTANCE_CRITERIA: >>>
+The game runs on a clean Python 3 installation with no package installation step; no import resolves to a third-party dependency.
+<<<
+MEANS_OF_COMPLIANCE: >>>
+All functionality (game loop, board, rules, AI, and terminal I/O) is built from standard-library modules such as random, sys, msvcrt, termios and tty.
+<<<
+
+[REQUIREMENT]
+MID: 1561997024564a3b9f38217eb819060a
+UID: NFU-3
+TITLE: Responsive input
+STATUS: DRAFT
+STATEMENT: >>>
+The system shall update the cursor highlight and board display perceptibly immediately - within 100 milliseconds - after each keypress during a human move.
+<<<
+ACCEPTANCE_CRITERIA: >>>
+Moving the cursor or confirming a cell produces an updated display with no perceptible lag (under 100 ms) on commodity hardware.
+<<<
+MEANS_OF_COMPLIANCE: >>>
+The input loop reads one keypress at a time and re-renders synchronously with no blocking work between keypress and redraw.
+<<<
+FUNCTIONS: F-7, F-8
+
+[REQUIREMENT]
+MID: d882c9e46586422b9cda9bbf1c863b97
+UID: NFU-4
+TITLE: Hard-mode move latency
+STATUS: DRAFT
+STATEMENT: >>>
+The system shall compute the hard (minimax) computer move within 1 second on commodity hardware.
+<<<
+ACCEPTANCE_CRITERIA: >>>
+On hard difficulty, each computer move is returned in under 1 second from any board position.
+<<<
+MEANS_OF_COMPLIANCE: >>>
+The minimax search exploits the small tic-tac-toe game tree (at most a few hundred thousand nodes, far fewer with early terminal cut-offs), keeping evaluation well within the bound; memoisation or alpha-beta pruning may be added but is not required.
+<<<
+FUNCTIONS: F-20
+
+[REQUIREMENT]
+MID: 96881709afef447f93d028d86de7a361
+UID: NFU-5
+TITLE: Modularity and testability
+STATUS: DRAFT
+STATEMENT: >>>
+The pure modules (Board, Rules, AI Opponent) shall have no dependency on the CLI and shall be unit-testable without terminal input or output.
+<<<
+ACCEPTANCE_CRITERIA: >>>
+Board, Rules, and AI Opponent can be imported and exercised in unit tests with no terminal interaction; none of them import the CLI module.
+<<<
+MEANS_OF_COMPLIANCE: >>>
+Board and Rules are implemented as pure data/functions operating on a board passed in, and the AI Opponent depends only on Rules; all terminal interaction is confined to the CLI module, matching the Logical Design dependencies.
+<<<
+FUNCTIONS: F-11, F-15, F-16, F-18
