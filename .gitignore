@@ -1,0 +1,18 @@
+# Python virtual environment (StrictDoc server)
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# StrictDoc export output (regenerated; commit dossier-references/requirements.md instead)
+output/
+
+# Environment / secrets
+.env
+*.log
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store

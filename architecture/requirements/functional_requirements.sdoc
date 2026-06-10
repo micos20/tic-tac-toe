@@ -1,0 +1,9 @@
+[DOCUMENT]
+MID: 763a73fe98684deb827a9012dac1c18a
+TITLE: Functional Requirements
+PREFIX: FUN-
+OPTIONS:
+  ENABLE_MID: True
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @grammar

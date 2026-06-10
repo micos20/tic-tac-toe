@@ -1,0 +1,9 @@
+[DOCUMENT]
+MID: e5929dfba6344b4c9006f5c4ed64bd17
+TITLE: Interface Requirements
+PREFIX: INT-
+OPTIONS:
+  ENABLE_MID: True
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @grammar

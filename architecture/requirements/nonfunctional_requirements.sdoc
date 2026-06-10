@@ -1,0 +1,9 @@
+[DOCUMENT]
+MID: b7ae6009e56644ae84afb9086481a786
+TITLE: Non-Functional Requirements
+PREFIX: NFU-
+OPTIONS:
+  ENABLE_MID: True
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @grammar
