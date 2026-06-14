@@ -8,7 +8,7 @@ OPTIONS:
 [GRAMMAR]
 IMPORT_FROM_FILE: @grammar
 
-[REQUIREMENT]
+[[REQUIREMENT]]
 MID: 4bd5b60de32f47128ed0b8153c5180b8
 UID: INT-1
 TITLE: Command-line invocation
@@ -17,14 +17,16 @@ STATEMENT: >>>
 The system shall be invoked as a single console command with no required arguments; difficulty and replay choices are made interactively at runtime rather than through command-line flags.
 <<<
 ACCEPTANCE_CRITERIA: >>>
-Running the command with no arguments starts the game and reaches the difficulty prompt; the program neither requires nor depends on positional arguments or flags to play.
+Conformance to the no-argument console contract: running the command with no arguments starts the game and reaches the difficulty prompt, and the program neither requires nor depends on positional arguments or flags to play.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-A console entry point that accepts no required CLI arguments drives the game purely through interactive prompts (difficulty, moves, replay).
+Demonstration — invoke the console command with no arguments and observe the game start and reach the difficulty prompt; Test asserts the no-argument entry point starts without error. A console entry point that accepts no required CLI arguments drives the game purely through interactive prompts (difficulty, moves, replay).
 <<<
 FUNCTIONS: F-1
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 743dce73e9754a6889a4494fe51b35fe
 UID: INT-2
 TITLE: Keyboard control bindings
@@ -33,14 +35,16 @@ STATEMENT: >>>
 During a human move the system shall map the four arrow keys to cursor movement (up, down, left, right) and the spacebar to confirming the highlighted cell, with consistent behaviour across platforms; Ctrl+C terminates the program as the standard interrupt.
 <<<
 ACCEPTANCE_CRITERIA: >>>
-The arrow keys move the cursor and the spacebar confirms a cell on Linux, Windows, and macOS; Ctrl+C exits the program at any prompt.
+Conformance to the key-binding contract: on Linux, Windows and macOS the arrow keys move the cursor and the spacebar confirms a cell, and Ctrl+C exits the program at any prompt.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The CLI input loop decodes the platform-specific key codes for the arrow keys and space (F-21, F-22) and lets the standard KeyboardInterrupt propagate for Ctrl+C.
+Demonstration — on each platform exercise the four arrow keys, the spacebar and Ctrl+C and confirm the bound behaviour; Inspection of the key-decoding table confirms the mappings. The CLI input loop decodes the platform-specific key codes for the arrow keys and space (F-21, F-22) and lets the standard KeyboardInterrupt propagate for Ctrl+C.
 <<<
 FUNCTIONS: F-8, F-21, F-22
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 3fd4d9df1d5844b581e4cc33dc00dc1b
 UID: INT-3
 TITLE: Terminal board rendering format
@@ -49,9 +53,11 @@ STATEMENT: >>>
 The system shall render the board to the terminal as a 3x3 text grid showing X and O for played cells, a placeholder for empty cells, consistent row and column separators, and a visible highlight on the cursor cell.
 <<<
 ACCEPTANCE_CRITERIA: >>>
-The output shows three rows of three cells with consistent separators; played cells show X or O, empty cells show a placeholder, and the cursor cell is visually distinct from all others.
+Conformance to the render format: the output shows three rows of three cells with consistent separators; played cells show X or O, empty cells show a placeholder, and the cursor cell is visually distinct from all others.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The CLI render function (F-7) builds the grid string with fixed separators and applies the cursor highlight (F-23) to the active cell.
+Test — a render unit test asserts the formatted grid has three rows of three cells with the fixed separators, X/O for played cells, a placeholder for empty cells, and a distinct cursor cell; Demonstration confirms legibility in a real terminal. The CLI render function (F-7) builds the grid string with fixed separators and applies the cursor highlight (F-23) to the active cell.
 <<<
 FUNCTIONS: F-7, F-23
+
+[[/REQUIREMENT]]

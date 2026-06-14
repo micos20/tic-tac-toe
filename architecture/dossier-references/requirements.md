@@ -3,7 +3,7 @@
 > Auto-generated — do not edit directly.
 > Source: `architecture/requirements/*.sdoc`
 > To update: run `python ..\claude-plugins\plugins\architecture\skills\design\scripts\generate_requirements_md.py`
-> Live edit UI: activate the venv (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux), then `strictdoc server .` → http://localhost:8080
+> Live edit UI: activate the venv (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux), then `strictdoc server .` → http://localhost:5111
 
 ---
 
@@ -18,7 +18,10 @@
 | FUN-5 | Manage replay loop | DRAFT | F-5 |
 | FUN-6 | Prompt for difficulty | DRAFT | F-6 |
 | FUN-7 | Render board | DRAFT | F-7 |
+| FUN-7.1 | Highlight cursor cell | DRAFT | F-23, F-7 |
 | FUN-8 | Read player move | DRAFT | F-8 |
+| FUN-8.1 | Arrow-key cursor navigation | DRAFT | F-21 |
+| FUN-8.2 | Spacebar cell confirmation | DRAFT | F-22, F-15 |
 | FUN-9 | Announce result | DRAFT | F-9 |
 | FUN-10 | Prompt for replay | DRAFT | F-10 |
 | FUN-11 | Create / reset board | DRAFT | F-11 |
@@ -31,9 +34,6 @@
 | FUN-18 | Select computer move | DRAFT | F-18 |
 | FUN-19 | Pick random move (easy) | DRAFT | F-19, F-14 |
 | FUN-20 | Compute minimax move (hard) | DRAFT | F-20, F-16, F-17 |
-| FUN-21 | Arrow-key cursor navigation | DRAFT | F-21 |
-| FUN-22 | Spacebar cell confirmation | DRAFT | F-22, F-15 |
-| FUN-23 | Highlight cursor cell | DRAFT | F-23, F-7 |
 
 ### FUN-1 — Run game session
 
@@ -45,11 +45,11 @@ The system shall provide a single command-line entry point that starts and runs 
 
 **Acceptance Criteria:**
 
-Launching the program starts a session immediately with no arguments required; the session runs until the player declines to replay, after which the program terminates cleanly.
+Launching the program with no arguments starts a session immediately; the session runs until the player declines to replay, after which the program terminates cleanly with a normal exit.
 
 **Means of Compliance:**
 
-A run()/main() routine in the Game Controller wires the CLI, Board, Rules and AI Opponent modules and drives the overall session loop; it is exposed as the package console entry point.
+Demonstration — run the console entry point and observe a complete session from launch to clean exit; a smoke test invokes the no-argument entry point and asserts it starts and terminates without error. The run()/main() routine in the Game Controller wires the CLI, Board, Rules and AI Opponent modules and drives the session loop, exposed as the package console entry point.
 
 ---
 
@@ -67,7 +67,7 @@ At the start of every game the board contains nine empty cells and no residual s
 
 **Means of Compliance:**
 
-The Game Controller calls the Board create/reset function (F-11) and resets its internal active-player tracking at the start of each game.
+Test — a unit test asserts that after setup the board has nine empty cells and the active-player state is reset, with no residue from a prior game. Setup calls the Board create/reset function (F-11) and resets the Controller's active-player tracking.
 
 ---
 
@@ -85,7 +85,7 @@ Over many games each side is selected first with approximately equal frequency; 
 
 **Means of Compliance:**
 
-The Game Controller uses the standard library random module to pick the starting side during game setup.
+Test — a statistical test runs many setups and asserts each side starts first with roughly equal frequency within a tolerance, and that the chosen side takes the first turn. Game setup picks the starting side via the standard-library random module.
 
 ---
 
@@ -103,7 +103,7 @@ Turns alternate strictly between the two sides; after each applied move the boar
 
 **Means of Compliance:**
 
-The Game Controller turn loop obtains a move (from CLI F-8 for the human or AI F-18 for the computer), applies it via Board place-mark (F-12), checks Rules win/draw (F-16/F-17), and switches the active side between turns.
+Test — a scripted-game test drives a sequence of moves and asserts that turns alternate, each move is applied and evaluated, and the loop stops at the first win/draw without requesting further moves. The Controller turn loop obtains a move (CLI F-8 for the human, AI F-18 for the computer), applies it via Board place-mark (F-12), checks Rules win/draw (F-16/F-17), and switches sides between turns.
 
 ---
 
@@ -121,7 +121,7 @@ Choosing to replay starts a fresh game preceded by a new difficulty prompt; decl
 
 **Means of Compliance:**
 
-The Game Controller wraps each game in an outer loop driven by the CLI replay prompt (F-10) and re-invokes the difficulty prompt (F-6) on each new game.
+Demonstration — finish a game, choose replay and observe a fresh game preceded by a new difficulty prompt, then decline and observe the program exit; a test drives both the replay and decline branches. The Controller wraps each game in an outer loop driven by the CLI replay prompt (F-10) and re-invokes the difficulty prompt (F-6) on each new game.
 
 ---
 
@@ -139,7 +139,7 @@ The prompt clearly offers easy and hard; a valid choice is accepted and returned
 
 **Means of Compliance:**
 
-The CLI reads a line from standard input, validates it against the allowed difficulty options, and returns the selected difficulty to the Controller.
+Test — a unit test feeds valid and invalid inputs and asserts that a valid choice is returned and unrecognised input triggers a re-prompt. The CLI reads a line from standard input, validates it against the allowed difficulty options, and returns the selected difficulty.
 
 ---
 
@@ -157,7 +157,25 @@ The rendered grid shows all nine cells with their marks or empty placeholders an
 
 **Means of Compliance:**
 
-The CLI formats the board supplied by the Controller into an ASCII grid and applies a visual highlight (e.g. brackets or inverse styling) to the cursor cell when a cursor position is provided.
+Test — a unit test renders known board states and asserts the grid shows all nine cells with their marks or placeholders and that a supplied cursor cell is distinctly marked; Demonstration confirms the live display updates after each change. The CLI formats the board supplied by the Controller into an ASCII grid and applies a visual highlight to the cursor cell when a cursor position is provided.
+
+---
+
+#### FUN-7.1 — Highlight cursor cell
+
+**Status:** DRAFT | **Functions:** F-23, F-7
+
+**Statement:**
+
+When rendering the board during a human move, the system shall visibly distinguish the cell currently under the cursor from all other cells so the player can always see the cursor position.
+
+**Acceptance Criteria:**
+
+At every cursor position the corresponding cell is rendered with a distinct visual marker and no other cell carries that marker; moving the cursor moves the highlight to the newly selected cell.
+
+**Means of Compliance:**
+
+Test — a render unit test asserts exactly the cursor cell carries the distinct marker for each cursor position and that the highlight follows the cursor; Demonstration confirms legibility across terminals. The CLI render function marks the cursor cell distinctly - bracketing it (e.g. [X] versus a plain cell) and optionally applying ANSI inverse video where supported - legibly on Linux, Windows and macOS terminals.
 
 ---
 
@@ -175,7 +193,43 @@ During the human's turn the player can move a cursor and confirm a cell without 
 
 **Means of Compliance:**
 
-The CLI runs an input loop that reads single keypresses in raw mode (msvcrt.getch on Windows; termios/tty on Linux and macOS), dispatching arrow keys to cursor movement (F-21) and the spacebar to confirmation (F-22), and returns the confirmed cell to the Controller.
+Demonstration — during a human turn, move the cursor and confirm a cell without typing coordinates and observe that only a legal confirmed cell is returned and that the loop continues until then. The CLI runs an input loop that reads single keypresses in raw mode (msvcrt.getch on Windows; termios/tty on Linux and macOS), dispatching arrow keys to cursor movement (F-21) and the spacebar to confirmation (F-22), and returns the confirmed cell to the Controller.
+
+---
+
+#### FUN-8.1 — Arrow-key cursor navigation
+
+**Status:** DRAFT | **Functions:** F-21
+
+**Statement:**
+
+While the system is reading a human move, the arrow keys shall move the cursor one cell up, down, left, or right across the grid, clamped at the board edges.
+
+**Acceptance Criteria:**
+
+Each arrow key moves the cursor exactly one cell in its direction; movement that would leave the 3x3 grid is ignored and the cursor stays in place; the highlighted cell updates accordingly.
+
+**Means of Compliance:**
+
+Test — a unit test on the cursor-update helper asserts each arrow moves the cursor one cell and that edge moves are clamped (the cursor is unchanged); Demonstration confirms the highlight tracks the cursor live. The CLI input loop (F-8) decodes arrow-key escape sequences / scan codes and updates the cursor row and column with edge clamping before re-rendering.
+
+---
+
+#### FUN-8.2 — Spacebar cell confirmation
+
+**Status:** DRAFT | **Functions:** F-22, F-15
+
+**Statement:**
+
+While the system is reading a human move, the spacebar shall confirm the highlighted cell as the player's move; confirmation shall be rejected if the highlighted cell is already occupied.
+
+**Acceptance Criteria:**
+
+Pressing space on an empty highlighted cell returns that cell as the move and ends the input loop; pressing space on an occupied cell does not confirm and leaves the cursor active for further navigation.
+
+**Means of Compliance:**
+
+Test — a unit test asserts that space on an empty highlighted cell returns it and ends the loop, while space on an occupied cell does not confirm; Demonstration confirms the behaviour interactively. The CLI input loop (F-8) checks the highlighted cell for legality via the Rules validation (F-15); a legal cell ends the loop and is returned, while an illegal one is ignored.
 
 ---
 
@@ -193,7 +247,7 @@ At game end exactly one outcome message is displayed and it matches the actual r
 
 **Means of Compliance:**
 
-The CLI prints a result message selected from the outcome determined by the Controller via the Rules win/draw checks.
+Test — a unit test asserts that exactly one outcome message is shown and that it matches the game result for the win, lose and draw cases. The CLI prints a result message selected from the outcome the Controller derives via the Rules win/draw checks.
 
 ---
 
@@ -211,7 +265,7 @@ The replay prompt accepts an affirmative or negative answer and returns the corr
 
 **Means of Compliance:**
 
-The CLI reads standard input, interprets common yes/no responses, and returns a boolean decision to the Controller.
+Test — a unit test feeds affirmative, negative and invalid answers and asserts the correct boolean is returned and that invalid input re-prompts. The CLI reads standard input, interprets common yes/no responses, and returns a boolean decision to the Controller.
 
 ---
 
@@ -229,7 +283,7 @@ A newly created or reset board has exactly nine empty cells and no marks.
 
 **Means of Compliance:**
 
-The Board module holds a nine-cell data structure and provides an initialisation/reset function that clears all cells.
+Test — a Board unit test asserts that a newly created or reset board has exactly nine empty cells and no marks. The Board module holds a nine-cell data structure and provides an initialisation/reset function that clears all cells.
 
 ---
 
@@ -247,7 +301,7 @@ After placing a mark, the target cell holds that mark and every other cell retai
 
 **Means of Compliance:**
 
-The Board module provides a set-cell operation that writes the mark at the given index.
+Test — a Board unit test places a mark and asserts the target cell holds it while every other cell is unchanged. The Board module provides a set-cell operation that writes the mark at the given index.
 
 ---
 
@@ -265,7 +319,7 @@ Callers can read the value (empty, X, or O) of every cell; reading does not alte
 
 **Means of Compliance:**
 
-The Board module provides a read accessor returning a snapshot or read-only view of the grid.
+Test — a Board unit test reads every cell and asserts the returned values match the board and that reading does not mutate it. The Board module provides a read accessor returning a snapshot or read-only view of the grid.
 
 ---
 
@@ -283,7 +337,7 @@ The returned collection contains exactly the cells with no mark and excludes all
 
 **Means of Compliance:**
 
-The Board module scans the grid and returns the indices of all empty cells.
+Test — a Board unit test on mixed boards asserts the returned collection is exactly the empty cells and excludes occupied ones. The Board module scans the grid and returns the indices of all empty cells.
 
 ---
 
@@ -301,7 +355,7 @@ A move targeting an out-of-range index or an occupied cell is reported illegal; 
 
 **Means of Compliance:**
 
-The Rules module checks the proposed cell index against the board bounds and the emptiness of the board passed to it.
+Test — a Rules unit test asserts out-of-range and occupied cells are reported illegal and in-range empty cells legal. The Rules module checks the proposed cell index against the board bounds and the emptiness of the board passed to it.
 
 ---
 
@@ -319,7 +373,7 @@ All eight winning lines are recognised and the winning side reported; a board wi
 
 **Means of Compliance:**
 
-The Rules module evaluates the eight win lines against the board passed to it and returns the winning side if any.
+Test — a Rules unit test exercises all eight winning lines and asserts the winning side is reported, and that a board with no completed line reports no winner. The Rules module evaluates the eight win lines against the board passed to it and returns the winning side if any.
 
 ---
 
@@ -337,7 +391,7 @@ A full board with no winning line is reported as a draw; a board with any empty 
 
 **Means of Compliance:**
 
-The Rules module reports a draw when the winner check finds no winner and the board has no empty cells.
+Test — a Rules unit test asserts that a full board with no winning line is reported a draw, while a board with any empty cell or a winner is not. The Rules module reports a draw when the winner check finds no winner and the board has no empty cells.
 
 ---
 
@@ -355,7 +409,7 @@ In easy mode a randomly chosen legal move is produced; in hard mode an optimal m
 
 **Means of Compliance:**
 
-The AI Opponent dispatch function routes to the random strategy (F-19) or the minimax strategy (F-20) based on the difficulty and returns the chosen cell.
+Test — a unit test asserts that easy mode returns a random legal move and hard mode an optimal one, both targeting an empty cell, across representative positions. The AI Opponent dispatch function routes to the random strategy (F-19) or the minimax strategy (F-20) based on the difficulty and returns the chosen cell.
 
 ---
 
@@ -373,7 +427,7 @@ The chosen cell is always empty; across many calls on the same position the sele
 
 **Means of Compliance:**
 
-The AI Opponent obtains the empty cells (F-14) and selects one with the standard library random module.
+Test — a unit test asserts the chosen cell is always empty and that, over many calls on one position, selection is approximately uniform over the empty cells. The AI Opponent obtains the empty cells (F-14) and selects one with the standard-library random module.
 
 ---
 
@@ -391,61 +445,7 @@ On hard difficulty the computer never loses a game; it draws against perfect pla
 
 **Means of Compliance:**
 
-The AI Opponent runs a minimax search over the game tree, scoring terminal positions via the Rules win/draw checks (F-16/F-17), and returns a move with the optimal score.
-
----
-
-### FUN-21 — Arrow-key cursor navigation
-
-**Status:** DRAFT | **Functions:** F-21
-
-**Statement:**
-
-While the system is reading a human move, the arrow keys shall move the cursor one cell up, down, left, or right across the grid, clamped at the board edges.
-
-**Acceptance Criteria:**
-
-Each arrow key moves the cursor exactly one cell in its direction; movement that would leave the 3x3 grid is ignored and the cursor stays in place; the highlighted cell updates accordingly.
-
-**Means of Compliance:**
-
-The CLI input loop (F-8) decodes arrow-key escape sequences / scan codes and updates the cursor row and column with edge clamping before re-rendering.
-
----
-
-### FUN-22 — Spacebar cell confirmation
-
-**Status:** DRAFT | **Functions:** F-22, F-15
-
-**Statement:**
-
-While the system is reading a human move, the spacebar shall confirm the highlighted cell as the player's move; confirmation shall be rejected if the highlighted cell is already occupied.
-
-**Acceptance Criteria:**
-
-Pressing space on an empty highlighted cell returns that cell as the move and ends the input loop; pressing space on an occupied cell does not confirm and leaves the cursor active for further navigation.
-
-**Means of Compliance:**
-
-The CLI input loop (F-8) checks the highlighted cell for legality via the Rules validation (F-15); a legal cell ends the loop and is returned, while an illegal one is ignored.
-
----
-
-### FUN-23 — Highlight cursor cell
-
-**Status:** DRAFT | **Functions:** F-23, F-7
-
-**Statement:**
-
-When rendering the board during a human move, the system shall visibly distinguish the cell currently under the cursor from all other cells so the player can always see the cursor position.
-
-**Acceptance Criteria:**
-
-At every cursor position the corresponding cell is rendered with a distinct visual marker and no other cell carries that marker; moving the cursor moves the highlight to the newly selected cell.
-
-**Means of Compliance:**
-
-The CLI render function marks the cursor cell distinctly - bracketing it (e.g. [X] versus a plain cell) and optionally applying ANSI inverse video where the terminal supports it - using a method that remains legible on Linux, Windows, and macOS terminals.
+Test — a self-play and fixed-position test asserts the hard AI never loses: it draws against perfect play and wins when the opponent makes a losing error. The AI Opponent runs a minimax search over the game tree, scoring terminal positions via the Rules win/draw checks (F-16/F-17), and returns a move with the optimal score.
 
 ---
 
@@ -469,11 +469,11 @@ The system shall be invoked as a single console command with no required argumen
 
 **Acceptance Criteria:**
 
-Running the command with no arguments starts the game and reaches the difficulty prompt; the program neither requires nor depends on positional arguments or flags to play.
+Conformance to the no-argument console contract: running the command with no arguments starts the game and reaches the difficulty prompt, and the program neither requires nor depends on positional arguments or flags to play.
 
 **Means of Compliance:**
 
-A console entry point that accepts no required CLI arguments drives the game purely through interactive prompts (difficulty, moves, replay).
+Demonstration — invoke the console command with no arguments and observe the game start and reach the difficulty prompt; Test asserts the no-argument entry point starts without error. A console entry point that accepts no required CLI arguments drives the game purely through interactive prompts (difficulty, moves, replay).
 
 ---
 
@@ -487,11 +487,11 @@ During a human move the system shall map the four arrow keys to cursor movement 
 
 **Acceptance Criteria:**
 
-The arrow keys move the cursor and the spacebar confirms a cell on Linux, Windows, and macOS; Ctrl+C exits the program at any prompt.
+Conformance to the key-binding contract: on Linux, Windows and macOS the arrow keys move the cursor and the spacebar confirms a cell, and Ctrl+C exits the program at any prompt.
 
 **Means of Compliance:**
 
-The CLI input loop decodes the platform-specific key codes for the arrow keys and space (F-21, F-22) and lets the standard KeyboardInterrupt propagate for Ctrl+C.
+Demonstration — on each platform exercise the four arrow keys, the spacebar and Ctrl+C and confirm the bound behaviour; Inspection of the key-decoding table confirms the mappings. The CLI input loop decodes the platform-specific key codes for the arrow keys and space (F-21, F-22) and lets the standard KeyboardInterrupt propagate for Ctrl+C.
 
 ---
 
@@ -505,11 +505,11 @@ The system shall render the board to the terminal as a 3x3 text grid showing X a
 
 **Acceptance Criteria:**
 
-The output shows three rows of three cells with consistent separators; played cells show X or O, empty cells show a placeholder, and the cursor cell is visually distinct from all others.
+Conformance to the render format: the output shows three rows of three cells with consistent separators; played cells show X or O, empty cells show a placeholder, and the cursor cell is visually distinct from all others.
 
 **Means of Compliance:**
 
-The CLI render function (F-7) builds the grid string with fixed separators and applies the cursor highlight (F-23) to the active cell.
+Test — a render unit test asserts the formatted grid has three rows of three cells with the fixed separators, X/O for played cells, a placeholder for empty cells, and a distinct cursor cell; Demonstration confirms legibility in a real terminal. The CLI render function (F-7) builds the grid string with fixed separators and applies the cursor highlight (F-23) to the active cell.
 
 ---
 
@@ -535,11 +535,11 @@ The system shall run on Linux, Windows, and macOS using a standard Python 3 inst
 
 **Acceptance Criteria:**
 
-The game launches and is fully playable on Linux, Windows, and macOS with no platform-specific setup; cursor navigation and cell confirmation behave identically on each.
+On each of Linux, Windows and macOS with only a standard Python 3 installation (environment), the game launches and is fully playable with no platform-specific setup, and cursor navigation and cell confirmation behave identically across the three.
 
 **Means of Compliance:**
 
-Raw single-keypress reading is abstracted behind a platform-neutral helper that uses msvcrt on Windows and termios/tty on Linux and macOS; all other code is platform-independent standard Python.
+Demonstration — run the game on Linux, Windows and macOS and confirm launch, cursor navigation and cell confirmation behave identically; Inspection of the input layer confirms the platform branches. Raw single-keypress reading is abstracted behind a platform-neutral helper that uses msvcrt on Windows and termios/tty on Linux and macOS; all other code is platform-independent standard Python.
 
 ---
 
@@ -553,11 +553,11 @@ The system shall be implemented using only the Python standard library, requirin
 
 **Acceptance Criteria:**
 
-The game runs on a clean Python 3 installation with no package installation step; no import resolves to a third-party dependency.
+The game runs on a clean Python 3 installation with no package-installation step, and no import resolves to a third-party dependency.
 
 **Means of Compliance:**
 
-All functionality (game loop, board, rules, AI, and terminal I/O) is built from standard-library modules such as random, sys, msvcrt, termios and tty.
+Inspection — review the imports and a dependency check (an empty requirements set / `pip list` showing only the standard library) confirms no import resolves to a third-party package; Demonstration runs the game on a clean Python 3 install with no install step. All functionality (game loop, board, rules, AI, and terminal I/O) is built from standard-library modules such as random, sys, msvcrt, termios and tty.
 
 ---
 
@@ -571,11 +571,11 @@ The system shall update the cursor highlight and board display perceptibly immed
 
 **Acceptance Criteria:**
 
-Moving the cursor or confirming a cell produces an updated display with no perceptible lag (under 100 ms) on commodity hardware.
+During a human move on commodity hardware (environment), each keypress that moves the cursor or confirms a cell (stimulus) produces an updated display within 100 ms with no perceptible lag (response measure).
 
 **Means of Compliance:**
 
-The input loop reads one keypress at a time and re-renders synchronously with no blocking work between keypress and redraw.
+Test — a timed test asserts the redraw following a keypress completes within 100 ms on commodity hardware; Demonstration confirms no perceptible lag. The input loop reads one keypress at a time and re-renders synchronously with no blocking work between keypress and redraw.
 
 ---
 
@@ -589,11 +589,11 @@ The system shall compute the hard (minimax) computer move within 1 second on com
 
 **Acceptance Criteria:**
 
-On hard difficulty, each computer move is returned in under 1 second from any board position.
+On hard difficulty, from any board position on commodity hardware (environment), each computer move is returned in under 1 second (response measure), including the worst-case empty-board position.
 
 **Means of Compliance:**
 
-The minimax search exploits the small tic-tac-toe game tree (at most a few hundred thousand nodes, far fewer with early terminal cut-offs), keeping evaluation well within the bound; memoisation or alpha-beta pruning may be added but is not required.
+Test — a timed test measures the minimax move from representative positions (including the worst-case empty board) and asserts each returns within 1 s; Analysis bounds the game-tree size. The minimax search exploits the small tic-tac-toe game tree (at most a few hundred thousand nodes, far fewer with early terminal cut-offs), keeping evaluation well within the bound; memoisation or alpha-beta pruning may be added but is not required.
 
 ---
 
@@ -607,10 +607,10 @@ The pure modules (Board, Rules, AI Opponent) shall have no dependency on the CLI
 
 **Acceptance Criteria:**
 
-Board, Rules, and AI Opponent can be imported and exercised in unit tests with no terminal interaction; none of them import the CLI module.
+Board, Rules, and AI Opponent can be imported and exercised in unit tests with no terminal interaction, and none of them imports the CLI module.
 
 **Means of Compliance:**
 
-Board and Rules are implemented as pure data/functions operating on a board passed in, and the AI Opponent depends only on Rules; all terminal interaction is confined to the CLI module, matching the Logical Design dependencies.
+Inspection — review (or an import-linter / dependency test) confirms Board, Rules and AI Opponent do not import the CLI module; Test — they are exercised in unit tests with no terminal interaction. Board and Rules are pure data/functions operating on a board passed in, the AI Opponent depends only on Rules, and all terminal interaction is confined to the CLI module, matching the Logical Design dependencies.
 
 ---

@@ -170,7 +170,7 @@ Browse requirements: [dossier-references/requirements.md](dossier-references/req
 # macOS/Linux:    source .venv/bin/activate
 strictdoc server .
 ```
-Then open http://localhost:8080
+Then open http://localhost:5111
 
 > Source files: `architecture/requirements/*.sdoc`
 > After editing requirements, regenerate the Markdown preview (see the command at the top

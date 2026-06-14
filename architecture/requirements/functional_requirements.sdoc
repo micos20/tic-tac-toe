@@ -15,7 +15,7 @@ STATEMENT: >>>
    <div style="overflow-x:auto;margin:1em 0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="292px" preserveAspectRatio="none" style="width:1183px;height:292px;background:#FFFFFF;" version="1.1" viewBox="0 0 1183 292" width="1183px" zoomAndPan="magnify"><defs/><g><line style="stroke:#181818;stroke-width:1.5;" x1="65.5" x2="65.5" y1="65.0938" y2="85.0938"/><rect fill="#F1F1F1" height="35.0938" style="stroke:#181818;stroke-width:1.5;" width="111" x="10" y="85.0938"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="91" x="20" y="107.5508">Game Controller</text><line style="stroke:#181818;stroke-width:1.5;" x1="65.5" x2="75.5" y1="143.7344" y2="143.7344"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="197" x="75.5" y="148.6445">F-1  Run game session (entry point)</text><line style="stroke:#181818;stroke-width:1.5;" x1="65.5" x2="75.5" y1="175.8281" y2="175.8281"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="120" x="75.5" y="180.7383">F-2  Set up new game</text><line style="stroke:#181818;stroke-width:1.5;" x1="65.5" x2="75.5" y1="207.9219" y2="207.9219"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="207" x="75.5" y="212.832">F-3  Choose starting player at random</text><line style="stroke:#181818;stroke-width:1.5;" x1="65.5" x2="75.5" y1="240.0156" y2="240.0156"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="98" x="75.5" y="244.9258">F-4  Run turn loop</text><line style="stroke:#181818;stroke-width:1.5;" x1="65.5" x2="75.5" y1="272.1094" y2="272.1094"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="131" x="75.5" y="277.0195">F-5  Manage replay loop</text><line style="stroke:#181818;stroke-width:1.5;" x1="65.5" x2="65.5" y1="120.1875" y2="272.1094"/><line style="stroke:#181818;stroke-width:1.5;" x1="325" x2="325" y1="65.0938" y2="85.0938"/><rect fill="#F1F1F1" height="35.0938" style="stroke:#181818;stroke-width:1.5;" width="39" x="305.5" y="85.0938"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="19" x="315.5" y="107.5508">CLI</text><line style="stroke:#181818;stroke-width:1.5;" x1="325" x2="335" y1="143.7344" y2="143.7344"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="127" x="335" y="148.6445">F-6  Prompt for difficulty</text><line style="stroke:#181818;stroke-width:1.5;" x1="325" x2="335" y1="175.8281" y2="175.8281"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="100" x="335" y="180.7383">F-7  Render board</text><line style="stroke:#181818;stroke-width:1.5;" x1="325" x2="335" y1="207.9219" y2="207.9219"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="123" x="335" y="212.832">F-8  Read player move</text><line style="stroke:#181818;stroke-width:1.5;" x1="325" x2="335" y1="240.0156" y2="240.0156"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="113" x="335" y="244.9258">F-9  Announce result</text><line style="stroke:#181818;stroke-width:1.5;" x1="325" x2="335" y1="272.1094" y2="272.1094"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="124" x="335" y="277.0195">F-10  Prompt for replay</text><line style="stroke:#181818;stroke-width:1.5;" x1="325" x2="325" y1="120.1875" y2="272.1094"/><line style="stroke:#181818;stroke-width:1.5;" x1="511.5" x2="511.5" y1="65.0938" y2="85.0938"/><rect fill="#F1F1F1" height="35.0938" style="stroke:#181818;stroke-width:1.5;" width="53" x="485" y="85.0938"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="33" x="495" y="107.5508">Board</text><line style="stroke:#181818;stroke-width:1.5;" x1="511.5" x2="521.5" y1="143.7344" y2="143.7344"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="140" x="521.5" y="148.6445">F-11  Create / reset board</text><line style="stroke:#181818;stroke-width:1.5;" x1="511.5" x2="521.5" y1="175.8281" y2="175.8281"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="132" x="521.5" y="180.7383">F-12  Place mark on cell</text><line style="stroke:#181818;stroke-width:1.5;" x1="511.5" x2="521.5" y1="207.9219" y2="207.9219"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="126" x="521.5" y="212.832">F-13  Read board state</text><line style="stroke:#181818;stroke-width:1.5;" x1="511.5" x2="521.5" y1="240.0156" y2="240.0156"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="116" x="521.5" y="244.9258">F-14  List empty cells</text><line style="stroke:#181818;stroke-width:1.5;" x1="511.5" x2="511.5" y1="120.1875" y2="240.0156"/><line style="stroke:#181818;stroke-width:1.5;" x1="711" x2="711" y1="65.0938" y2="85.0938"/><rect fill="#F1F1F1" height="35.0938" style="stroke:#181818;stroke-width:1.5;" width="53" x="684.5" y="85.0938"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="33" x="694.5" y="107.5508">Rules</text><line style="stroke:#181818;stroke-width:1.5;" x1="711" x2="721" y1="143.7344" y2="143.7344"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="149" x="721" y="148.6445">F-15  Validate move legality</text><line style="stroke:#181818;stroke-width:1.5;" x1="711" x2="721" y1="175.8281" y2="175.8281"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="106" x="721" y="180.7383">F-16  Detect winner</text><line style="stroke:#181818;stroke-width:1.5;" x1="711" x2="721" y1="207.9219" y2="207.9219"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="96" x="721" y="212.832">F-17  Detect draw</text><line style="stroke:#181818;stroke-width:1.5;" x1="711" x2="711" y1="120.1875" y2="207.9219"/><line style="stroke:#181818;stroke-width:1.5;" x1="936.5" x2="936.5" y1="65.0938" y2="85.0938"/><rect fill="#F1F1F1" height="35.0938" style="stroke:#181818;stroke-width:1.5;" width="87" x="893" y="85.0938"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="67" x="903" y="107.5508">AI Opponent</text><line style="stroke:#181818;stroke-width:1.5;" x1="936.5" x2="946.5" y1="143.7344" y2="143.7344"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="222" x="946.5" y="148.6445">F-18  Select computer move (by difficulty)</text><line style="stroke:#181818;stroke-width:1.5;" x1="936.5" x2="946.5" y1="175.8281" y2="175.8281"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="170" x="946.5" y="180.7383">F-19  Pick random move (easy)</text><line style="stroke:#181818;stroke-width:1.5;" x1="936.5" x2="946.5" y1="207.9219" y2="207.9219"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="201" x="946.5" y="212.832">F-20  Compute minimax move (hard)</text><line style="stroke:#181818;stroke-width:1.5;" x1="936.5" x2="936.5" y1="120.1875" y2="207.9219"/><line style="stroke:#181818;stroke-width:1.5;" x1="65.5" x2="936.5" y1="65.0938" y2="65.0938"/><rect fill="#F1F1F1" height="35.0938" style="stroke:#181818;stroke-width:1.5;" width="85" x="458.5" y="10"/><text fill="#000000" font-family="sans-serif" font-size="12" lengthAdjust="spacing" textLength="65" x="468.5" y="32.457">Tic-Tac-Toe</text><line style="stroke:#181818;stroke-width:1.5;" x1="501" x2="501" y1="45.0938" y2="65.0938"/><!--SRC=[LPD1S-8m38Nl-HNl2CpG9G7QRavj0-sq2xDCb-NQSH817XmxupYm_FkLWGHwo27Ii_JyINwgdB3ka5POrpfpqcYXlb9BOfURWmvwMCgilnJy6GfwFRo9Wf0OxQnHYYo7UbzuxOV0PwsnyTcAgehhe4EiEg8qKhjk8uo0F-HGbz1qEEcRp118jiPKNC1Radg3KeaZMGW7AtHkYaOwEdTpjTLGnfHDV0pCXHORWYL_jaaYcRqtcdjWOKrHEgoDHIxNQvdLoXsR_0FN9frpszG8cpVXHnyMUMEfCFlM-4_WMMl3-7pVYekrL0RVcfrDUJyljwL3XfSmSKVuuGimdc-jGsQsK8Ah5yBkm6GpKghD3Y_EJcSyEzSw2ndKJ5OEn1QEfsELR_zPAwfQ4LDR2ILpRy3V2ues_7z54ZAp2JdA70vIwvkfFxI9t8g3B_tyZjzbQJJFlbKz-fahhygOHUqk_D19ZpS3Q5SaPA0BcUqkGxzeILHNISHWatCj55BBGloxoBOCeHiyyGHvfuE0kMdtTpx3dknfASExQ12DxeQTvRR6AwNWwqU3U3I81sCaqoLykXjqtXQpVOJAr9QvvypGohJspwCRV8YzyFldP44ntvRqn-HN4y1KxwKrkl00FbRpg-1-r7-HZabOzeBLF9ZGMl35-KHcSbxt64aPHkCec0czgNcBO-GK9BnO_8nYJAR_0G00]--></g></svg></div>
 <<<
 
-[REQUIREMENT]
+[[REQUIREMENT]]
 MID: 6256f8a4f7eb43b29c0b4273d33667b8
 UID: FUN-1
 TITLE: Run game session
@@ -24,14 +24,16 @@ STATEMENT: >>>
 The system shall provide a single command-line entry point that starts and runs a complete game session from launch until the player chooses to exit.
 <<<
 ACCEPTANCE_CRITERIA: >>>
-Launching the program starts a session immediately with no arguments required; the session runs until the player declines to replay, after which the program terminates cleanly.
+Launching the program with no arguments starts a session immediately; the session runs until the player declines to replay, after which the program terminates cleanly with a normal exit.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-A run()/main() routine in the Game Controller wires the CLI, Board, Rules and AI Opponent modules and drives the overall session loop; it is exposed as the package console entry point.
+Demonstration — run the console entry point and observe a complete session from launch to clean exit; a smoke test invokes the no-argument entry point and asserts it starts and terminates without error. The run()/main() routine in the Game Controller wires the CLI, Board, Rules and AI Opponent modules and drives the session loop, exposed as the package console entry point.
 <<<
 FUNCTIONS: F-1
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: d7acaaa3863b4ae6872535a296e5e595
 UID: FUN-2
 TITLE: Set up new game
@@ -43,11 +45,13 @@ ACCEPTANCE_CRITERIA: >>>
 At the start of every game the board contains nine empty cells and no residual state from a previous game remains.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Game Controller calls the Board create/reset function (F-11) and resets its internal active-player tracking at the start of each game.
+Test — a unit test asserts that after setup the board has nine empty cells and the active-player state is reset, with no residue from a prior game. Setup calls the Board create/reset function (F-11) and resets the Controller's active-player tracking.
 <<<
 FUNCTIONS: F-2
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: a529fa87dc844a5aa109a104671456e2
 UID: FUN-3
 TITLE: Random starting player
@@ -59,11 +63,13 @@ ACCEPTANCE_CRITERIA: >>>
 Over many games each side is selected first with approximately equal frequency; the selected side takes the first turn of that game.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Game Controller uses the standard library random module to pick the starting side during game setup.
+Test — a statistical test runs many setups and asserts each side starts first with roughly equal frequency within a tolerance, and that the chosen side takes the first turn. Game setup picks the starting side via the standard-library random module.
 <<<
 FUNCTIONS: F-3
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 40675adf481f4ee7b2f417bed1091f34
 UID: FUN-4
 TITLE: Run turn loop
@@ -75,11 +81,13 @@ ACCEPTANCE_CRITERIA: >>>
 Turns alternate strictly between the two sides; after each applied move the board is re-rendered and evaluated for win/draw; the loop ends as soon as a terminal state is reached and does not request further moves.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Game Controller turn loop obtains a move (from CLI F-8 for the human or AI F-18 for the computer), applies it via Board place-mark (F-12), checks Rules win/draw (F-16/F-17), and switches the active side between turns.
+Test — a scripted-game test drives a sequence of moves and asserts that turns alternate, each move is applied and evaluated, and the loop stops at the first win/draw without requesting further moves. The Controller turn loop obtains a move (CLI F-8 for the human, AI F-18 for the computer), applies it via Board place-mark (F-12), checks Rules win/draw (F-16/F-17), and switches sides between turns.
 <<<
 FUNCTIONS: F-4
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 29be973c4a624a20b37da82bcff372c8
 UID: FUN-5
 TITLE: Manage replay loop
@@ -91,11 +99,13 @@ ACCEPTANCE_CRITERIA: >>>
 Choosing to replay starts a fresh game preceded by a new difficulty prompt; declining ends the program.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Game Controller wraps each game in an outer loop driven by the CLI replay prompt (F-10) and re-invokes the difficulty prompt (F-6) on each new game.
+Demonstration — finish a game, choose replay and observe a fresh game preceded by a new difficulty prompt, then decline and observe the program exit; a test drives both the replay and decline branches. The Controller wraps each game in an outer loop driven by the CLI replay prompt (F-10) and re-invokes the difficulty prompt (F-6) on each new game.
 <<<
 FUNCTIONS: F-5
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: d1d8d9141d20405da343e191a43a7ea7
 UID: FUN-6
 TITLE: Prompt for difficulty
@@ -107,11 +117,13 @@ ACCEPTANCE_CRITERIA: >>>
 The prompt clearly offers easy and hard; a valid choice is accepted and returned; any unrecognised input is rejected and the prompt repeats.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The CLI reads a line from standard input, validates it against the allowed difficulty options, and returns the selected difficulty to the Controller.
+Test — a unit test feeds valid and invalid inputs and asserts that a valid choice is returned and unrecognised input triggers a re-prompt. The CLI reads a line from standard input, validates it against the allowed difficulty options, and returns the selected difficulty.
 <<<
 FUNCTIONS: F-6
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: fa10c48065be429bba0ddab4cb6b6eb6
 UID: FUN-7
 TITLE: Render board
@@ -123,11 +135,31 @@ ACCEPTANCE_CRITERIA: >>>
 The rendered grid shows all nine cells with their marks or empty placeholders and reflects the latest board state; during a human move the cursor cell is visually distinguished from the others.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The CLI formats the board supplied by the Controller into an ASCII grid and applies a visual highlight (e.g. brackets or inverse styling) to the cursor cell when a cursor position is provided.
+Test — a unit test renders known board states and asserts the grid shows all nine cells with their marks or placeholders and that a supplied cursor cell is distinctly marked; Demonstration confirms the live display updates after each change. The CLI formats the board supplied by the Controller into an ASCII grid and applies a visual highlight to the cursor cell when a cursor position is provided.
 <<<
 FUNCTIONS: F-7
 
-[REQUIREMENT]
+[[REQUIREMENT]]
+MID: 914bd072b6eb4b8b8e1d63003e0879bc
+UID: FUN-7.1
+TITLE: Highlight cursor cell
+STATUS: DRAFT
+STATEMENT: >>>
+When rendering the board during a human move, the system shall visibly distinguish the cell currently under the cursor from all other cells so the player can always see the cursor position.
+<<<
+ACCEPTANCE_CRITERIA: >>>
+At every cursor position the corresponding cell is rendered with a distinct visual marker and no other cell carries that marker; moving the cursor moves the highlight to the newly selected cell.
+<<<
+MEANS_OF_COMPLIANCE: >>>
+Test — a render unit test asserts exactly the cursor cell carries the distinct marker for each cursor position and that the highlight follows the cursor; Demonstration confirms legibility across terminals. The CLI render function marks the cursor cell distinctly - bracketing it (e.g. [X] versus a plain cell) and optionally applying ANSI inverse video where supported - legibly on Linux, Windows and macOS terminals.
+<<<
+FUNCTIONS: F-23, F-7
+
+[[/REQUIREMENT]]
+
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 59c0a009316649daa433dafc1f781a70
 UID: FUN-8
 TITLE: Read player move
@@ -139,11 +171,49 @@ ACCEPTANCE_CRITERIA: >>>
 During the human's turn the player can move a cursor and confirm a cell without typing coordinates; the loop returns only a legal, confirmed cell and continues until such a confirmation occurs.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The CLI runs an input loop that reads single keypresses in raw mode (msvcrt.getch on Windows; termios/tty on Linux and macOS), dispatching arrow keys to cursor movement (F-21) and the spacebar to confirmation (F-22), and returns the confirmed cell to the Controller.
+Demonstration — during a human turn, move the cursor and confirm a cell without typing coordinates and observe that only a legal confirmed cell is returned and that the loop continues until then. The CLI runs an input loop that reads single keypresses in raw mode (msvcrt.getch on Windows; termios/tty on Linux and macOS), dispatching arrow keys to cursor movement (F-21) and the spacebar to confirmation (F-22), and returns the confirmed cell to the Controller.
 <<<
 FUNCTIONS: F-8
 
-[REQUIREMENT]
+[[REQUIREMENT]]
+MID: 5432e233d4dc48b493c4b77763480e15
+UID: FUN-8.1
+TITLE: Arrow-key cursor navigation
+STATUS: DRAFT
+STATEMENT: >>>
+While the system is reading a human move, the arrow keys shall move the cursor one cell up, down, left, or right across the grid, clamped at the board edges.
+<<<
+ACCEPTANCE_CRITERIA: >>>
+Each arrow key moves the cursor exactly one cell in its direction; movement that would leave the 3x3 grid is ignored and the cursor stays in place; the highlighted cell updates accordingly.
+<<<
+MEANS_OF_COMPLIANCE: >>>
+Test — a unit test on the cursor-update helper asserts each arrow moves the cursor one cell and that edge moves are clamped (the cursor is unchanged); Demonstration confirms the highlight tracks the cursor live. The CLI input loop (F-8) decodes arrow-key escape sequences / scan codes and updates the cursor row and column with edge clamping before re-rendering.
+<<<
+FUNCTIONS: F-21
+
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
+MID: 4e9b632cb4144571ba3761872c7a2d6f
+UID: FUN-8.2
+TITLE: Spacebar cell confirmation
+STATUS: DRAFT
+STATEMENT: >>>
+While the system is reading a human move, the spacebar shall confirm the highlighted cell as the player's move; confirmation shall be rejected if the highlighted cell is already occupied.
+<<<
+ACCEPTANCE_CRITERIA: >>>
+Pressing space on an empty highlighted cell returns that cell as the move and ends the input loop; pressing space on an occupied cell does not confirm and leaves the cursor active for further navigation.
+<<<
+MEANS_OF_COMPLIANCE: >>>
+Test — a unit test asserts that space on an empty highlighted cell returns it and ends the loop, while space on an occupied cell does not confirm; Demonstration confirms the behaviour interactively. The CLI input loop (F-8) checks the highlighted cell for legality via the Rules validation (F-15); a legal cell ends the loop and is returned, while an illegal one is ignored.
+<<<
+FUNCTIONS: F-22, F-15
+
+[[/REQUIREMENT]]
+
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 72085cbaf9724b678d9ecb7c427fe392
 UID: FUN-9
 TITLE: Announce result
@@ -155,11 +225,13 @@ ACCEPTANCE_CRITERIA: >>>
 At game end exactly one outcome message is displayed and it matches the actual result of the game.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The CLI prints a result message selected from the outcome determined by the Controller via the Rules win/draw checks.
+Test — a unit test asserts that exactly one outcome message is shown and that it matches the game result for the win, lose and draw cases. The CLI prints a result message selected from the outcome the Controller derives via the Rules win/draw checks.
 <<<
 FUNCTIONS: F-9
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 927477accc3d4651824a866b213a91f9
 UID: FUN-10
 TITLE: Prompt for replay
@@ -171,11 +243,13 @@ ACCEPTANCE_CRITERIA: >>>
 The replay prompt accepts an affirmative or negative answer and returns the corresponding decision; unrecognised input causes a re-prompt.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The CLI reads standard input, interprets common yes/no responses, and returns a boolean decision to the Controller.
+Test — a unit test feeds affirmative, negative and invalid answers and asserts the correct boolean is returned and that invalid input re-prompts. The CLI reads standard input, interprets common yes/no responses, and returns a boolean decision to the Controller.
 <<<
 FUNCTIONS: F-10
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 4ed53b3306c1424a8fa31661cfe1f679
 UID: FUN-11
 TITLE: Create / reset board
@@ -187,11 +261,13 @@ ACCEPTANCE_CRITERIA: >>>
 A newly created or reset board has exactly nine empty cells and no marks.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Board module holds a nine-cell data structure and provides an initialisation/reset function that clears all cells.
+Test — a Board unit test asserts that a newly created or reset board has exactly nine empty cells and no marks. The Board module holds a nine-cell data structure and provides an initialisation/reset function that clears all cells.
 <<<
 FUNCTIONS: F-11
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: ae666c25642742f4b5cdaeeb126e1a1a
 UID: FUN-12
 TITLE: Place mark on cell
@@ -203,11 +279,13 @@ ACCEPTANCE_CRITERIA: >>>
 After placing a mark, the target cell holds that mark and every other cell retains its previous value.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Board module provides a set-cell operation that writes the mark at the given index.
+Test — a Board unit test places a mark and asserts the target cell holds it while every other cell is unchanged. The Board module provides a set-cell operation that writes the mark at the given index.
 <<<
 FUNCTIONS: F-12
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: e716ed50d34e4666b768b5e6fa922f8a
 UID: FUN-13
 TITLE: Read board state
@@ -219,11 +297,13 @@ ACCEPTANCE_CRITERIA: >>>
 Callers can read the value (empty, X, or O) of every cell; reading does not alter board state.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Board module provides a read accessor returning a snapshot or read-only view of the grid.
+Test — a Board unit test reads every cell and asserts the returned values match the board and that reading does not mutate it. The Board module provides a read accessor returning a snapshot or read-only view of the grid.
 <<<
 FUNCTIONS: F-13
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 687054fdcb294ddcbc2bb3096b2c166c
 UID: FUN-14
 TITLE: List empty cells
@@ -235,11 +315,13 @@ ACCEPTANCE_CRITERIA: >>>
 The returned collection contains exactly the cells with no mark and excludes all occupied cells.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Board module scans the grid and returns the indices of all empty cells.
+Test — a Board unit test on mixed boards asserts the returned collection is exactly the empty cells and excludes occupied ones. The Board module scans the grid and returns the indices of all empty cells.
 <<<
 FUNCTIONS: F-14
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 96ddd85b4c91468998e38540c968d9e5
 UID: FUN-15
 TITLE: Validate move legality
@@ -251,11 +333,13 @@ ACCEPTANCE_CRITERIA: >>>
 A move targeting an out-of-range index or an occupied cell is reported illegal; a move to an in-range empty cell is reported legal.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Rules module checks the proposed cell index against the board bounds and the emptiness of the board passed to it.
+Test — a Rules unit test asserts out-of-range and occupied cells are reported illegal and in-range empty cells legal. The Rules module checks the proposed cell index against the board bounds and the emptiness of the board passed to it.
 <<<
 FUNCTIONS: F-15
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: b0915477426342c99fb2f08e7ce4d034
 UID: FUN-16
 TITLE: Detect winner
@@ -267,11 +351,13 @@ ACCEPTANCE_CRITERIA: >>>
 All eight winning lines are recognised and the winning side reported; a board with no completed line reports no winner.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Rules module evaluates the eight win lines against the board passed to it and returns the winning side if any.
+Test — a Rules unit test exercises all eight winning lines and asserts the winning side is reported, and that a board with no completed line reports no winner. The Rules module evaluates the eight win lines against the board passed to it and returns the winning side if any.
 <<<
 FUNCTIONS: F-16
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: ab9e9a64e6d242b6bb3756f0a652345d
 UID: FUN-17
 TITLE: Detect draw
@@ -283,11 +369,13 @@ ACCEPTANCE_CRITERIA: >>>
 A full board with no winning line is reported as a draw; a board with any empty cell or a winner is not.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The Rules module reports a draw when the winner check finds no winner and the board has no empty cells.
+Test — a Rules unit test asserts that a full board with no winning line is reported a draw, while a board with any empty cell or a winner is not. The Rules module reports a draw when the winner check finds no winner and the board has no empty cells.
 <<<
 FUNCTIONS: F-17
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: 95dbf51e1bea4ae19b04dc927d4b9b12
 UID: FUN-18
 TITLE: Select computer move
@@ -299,11 +387,13 @@ ACCEPTANCE_CRITERIA: >>>
 In easy mode a randomly chosen legal move is produced; in hard mode an optimal move is produced; in both modes the returned move targets an empty cell.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The AI Opponent dispatch function routes to the random strategy (F-19) or the minimax strategy (F-20) based on the difficulty and returns the chosen cell.
+Test — a unit test asserts that easy mode returns a random legal move and hard mode an optimal one, both targeting an empty cell, across representative positions. The AI Opponent dispatch function routes to the random strategy (F-19) or the minimax strategy (F-20) based on the difficulty and returns the chosen cell.
 <<<
 FUNCTIONS: F-18
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: ce693264f601448796f4423dad00a14e
 UID: FUN-19
 TITLE: Pick random move (easy)
@@ -315,11 +405,13 @@ ACCEPTANCE_CRITERIA: >>>
 The chosen cell is always empty; across many calls on the same position the selection is approximately uniform over the empty cells.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The AI Opponent obtains the empty cells (F-14) and selects one with the standard library random module.
+Test — a unit test asserts the chosen cell is always empty and that, over many calls on one position, selection is approximately uniform over the empty cells. The AI Opponent obtains the empty cells (F-14) and selects one with the standard-library random module.
 <<<
 FUNCTIONS: F-19, F-14
 
-[REQUIREMENT]
+[[/REQUIREMENT]]
+
+[[REQUIREMENT]]
 MID: be815df67e014e6e8d2e45d28a7a7f76
 UID: FUN-20
 TITLE: Compute minimax move (hard)
@@ -331,67 +423,8 @@ ACCEPTANCE_CRITERIA: >>>
 On hard difficulty the computer never loses a game; it draws against perfect play and wins whenever the opponent makes a losing error.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-The AI Opponent runs a minimax search over the game tree, scoring terminal positions via the Rules win/draw checks (F-16/F-17), and returns a move with the optimal score.
+Test — a self-play and fixed-position test asserts the hard AI never loses: it draws against perfect play and wins when the opponent makes a losing error. The AI Opponent runs a minimax search over the game tree, scoring terminal positions via the Rules win/draw checks (F-16/F-17), and returns a move with the optimal score.
 <<<
 FUNCTIONS: F-20, F-16, F-17
 
-[REQUIREMENT]
-MID: 5432e233d4dc48b493c4b77763480e15
-UID: FUN-21
-TITLE: Arrow-key cursor navigation
-STATUS: DRAFT
-STATEMENT: >>>
-While the system is reading a human move, the arrow keys shall move the cursor one cell up, down, left, or right across the grid, clamped at the board edges.
-<<<
-ACCEPTANCE_CRITERIA: >>>
-Each arrow key moves the cursor exactly one cell in its direction; movement that would leave the 3x3 grid is ignored and the cursor stays in place; the highlighted cell updates accordingly.
-<<<
-MEANS_OF_COMPLIANCE: >>>
-The CLI input loop (F-8) decodes arrow-key escape sequences / scan codes and updates the cursor row and column with edge clamping before re-rendering.
-<<<
-FUNCTIONS: F-21
-RELATIONS:
-- TYPE: Parent
-  ROLE: Refines
-  VALUE: FUN-8
-
-[REQUIREMENT]
-MID: 4e9b632cb4144571ba3761872c7a2d6f
-UID: FUN-22
-TITLE: Spacebar cell confirmation
-STATUS: DRAFT
-STATEMENT: >>>
-While the system is reading a human move, the spacebar shall confirm the highlighted cell as the player's move; confirmation shall be rejected if the highlighted cell is already occupied.
-<<<
-ACCEPTANCE_CRITERIA: >>>
-Pressing space on an empty highlighted cell returns that cell as the move and ends the input loop; pressing space on an occupied cell does not confirm and leaves the cursor active for further navigation.
-<<<
-MEANS_OF_COMPLIANCE: >>>
-The CLI input loop (F-8) checks the highlighted cell for legality via the Rules validation (F-15); a legal cell ends the loop and is returned, while an illegal one is ignored.
-<<<
-FUNCTIONS: F-22, F-15
-RELATIONS:
-- TYPE: Parent
-  ROLE: Refines
-  VALUE: FUN-8
-
-[REQUIREMENT]
-MID: 914bd072b6eb4b8b8e1d63003e0879bc
-UID: FUN-23
-TITLE: Highlight cursor cell
-STATUS: DRAFT
-STATEMENT: >>>
-When rendering the board during a human move, the system shall visibly distinguish the cell currently under the cursor from all other cells so the player can always see the cursor position.
-<<<
-ACCEPTANCE_CRITERIA: >>>
-At every cursor position the corresponding cell is rendered with a distinct visual marker and no other cell carries that marker; moving the cursor moves the highlight to the newly selected cell.
-<<<
-MEANS_OF_COMPLIANCE: >>>
-The CLI render function marks the cursor cell distinctly - bracketing it (e.g. [X] versus a plain cell) and optionally applying ANSI inverse video where the terminal supports it - using a method that remains legible on Linux, Windows, and macOS terminals.
-<<<
-FUNCTIONS: F-23, F-7
-RELATIONS:
-- TYPE: Parent
-  ROLE: Refines
-  VALUE: FUN-7
-
+[[/REQUIREMENT]]
