@@ -91,7 +91,7 @@ ACCEPTANCE_CRITERIA: >>>
 Board, Rules, and AI Opponent can be imported and exercised in unit tests with no terminal interaction, and none of them imports the CLI module.
 <<<
 MEANS_OF_COMPLIANCE: >>>
-Inspection — review (or an import-linter / dependency test) confirms Board, Rules and AI Opponent do not import the CLI module; Test — they are exercised in unit tests with no terminal interaction. Board and Rules are pure data/functions operating on a board passed in, the AI Opponent depends only on Rules, and all terminal interaction is confined to the CLI module, matching the Logical Design dependencies.
+Inspection — review (or an import-linter / dependency test) confirms Board, Rules and AI Opponent do not import the CLI module; Test — they are exercised in unit tests with no terminal interaction. Board and Rules are pure data/functions operating on a board passed in, the AI Opponent depends only on Board and Rules (never the CLI), and all terminal interaction is confined to the CLI module, matching the Logical Design dependencies.
 <<<
 FUNCTIONS: F-11, F-15, F-16, F-18
 

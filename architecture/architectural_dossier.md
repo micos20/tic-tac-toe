@@ -10,7 +10,7 @@
 
 **Who it's built for** — Casual players at a terminal who want a fast single-player game, and developers using it as a clean reference example of game-loop design, board-state management, and a computer-opponent move strategy.
 
-**How it's used** — The player launches the program from the terminal and chooses a difficulty (easy = random moves, hard = optimal minimax play). A starting player (human or computer) is chosen at random, then turns alternate: the human moves a cursor across the 3×3 grid with the arrow keys and selects a cell with the spacebar, while the computer selects its own move per the chosen difficulty. After each move the system updates and re-renders the board and checks for a win or a draw. A single game ("best of one") decides the outcome; the system then announces the result and asks whether to play again, looping until the player declines.
+**How it's used** — The player launches the program from the terminal and chooses a difficulty (easy = random moves, hard = optimal minimax play). A starting player (human or computer) is chosen at random and plays X (the other side plays O), then turns alternate: the human moves a cursor across the 3×3 grid with the arrow keys and selects a cell with the spacebar, while the computer selects its own move per the chosen difficulty. After each move the system updates and re-renders the board and checks for a win or a draw. A single game ("best of one") decides the outcome; the system then announces the result and asks whether to play again, looping until the player declines.
 
 **References** — Game rules and strategy: [Tic-tac-toe (Wikipedia)](https://en.wikipedia.org/wiki/Tic-tac-toe). Standard rules: a player wins by marking all three cells of any row, column, or diagonal; a full board with no winner is a draw ("cat's game"). The game is solved — perfect play by both sides forces a draw — so a computer opponent can play optimally (e.g. via minimax or a strategy-priority heuristic).
 
@@ -60,7 +60,7 @@
 
 1. **Launch** — Player starts the program (P-1).
 2. **Select difficulty** — System prompts; Player chooses easy or hard (S-1, P-2).
-3. **Set up game** — System initialises the empty board (S-2) and randomly picks the starting player (S-3).
+3. **Set up game** — System initialises the empty board (S-2) and randomly picks the starting player (S-3); the starting side plays X and the other plays O.
 4. **Render** — System renders the board as text (S-4).
 5. **Turn loop** — repeat until the game ends:
    - If it is the human's turn: System renders the board with a highlighted cursor cell and reads keypresses — arrow keys move the cursor, the spacebar confirms the highlighted cell (S-5); the selection is validated (S-6) and an occupied cell cannot be confirmed.
@@ -81,7 +81,9 @@ it is activated when the Player starts the game and then drives every other modu
 **CLI** is a pure presentation/input boundary (the Controller hands it the board to
 render). **Rules** and **Board** are pure leaves with no outgoing dependencies — Rules
 receives a board to judge win/draw/legality, and Board simply holds the grid state. The
-**AI Opponent** reuses Rules to score positions during minimax (hard difficulty).
+**AI Opponent** reuses **Board** to enumerate empty cells and simulate candidate moves, and
+**Rules** to score positions during minimax (hard difficulty); Board therefore has two inbound
+edges (Game Controller and AI Opponent) but remains a pure leaf with no outgoing dependencies.
 
 ![Logical Design](diagrams/logical_design.svg)
 
@@ -99,9 +101,9 @@ the rework threshold of 12.
 | Module | Inbound | Outbound | Coupling index | Status |
 |--------|---------|----------|----------------|--------|
 | Game Controller | 0 | 4 | 4 | OK |
+| AI Opponent | 1 | 2 | 3 | OK |
 | Rules | 2 | 0 | 2 | OK |
-| AI Opponent | 1 | 1 | 2 | OK |
-| Board | 1 | 0 | 1 | OK |
+| Board | 2 | 0 | 2 | OK |
 | CLI | 1 | 0 | 1 | OK |
 
 <!-- Status: "OK", or "⚠ review (>12)" when the coupling index exceeds 12. -->

@@ -14,14 +14,14 @@
 | FUN-1 | Run game session | DRAFT | F-1 |
 | FUN-2 | Set up new game | DRAFT | F-2 |
 | FUN-3 | Random starting player | DRAFT | F-3 |
-| FUN-4 | Run turn loop | DRAFT | F-4 |
+| FUN-4 | Run turn loop | DRAFT | F-4, F-15 |
 | FUN-5 | Manage replay loop | DRAFT | F-5 |
 | FUN-6 | Prompt for difficulty | DRAFT | F-6 |
 | FUN-7 | Render board | DRAFT | F-7 |
 | FUN-7.1 | Highlight cursor cell | DRAFT | F-23, F-7 |
 | FUN-8 | Read player move | DRAFT | F-8 |
 | FUN-8.1 | Arrow-key cursor navigation | DRAFT | F-21 |
-| FUN-8.2 | Spacebar cell confirmation | DRAFT | F-22, F-15 |
+| FUN-8.2 | Spacebar cell confirmation | DRAFT | F-22 |
 | FUN-9 | Announce result | DRAFT | F-9 |
 | FUN-10 | Prompt for replay | DRAFT | F-10 |
 | FUN-11 | Create / reset board | DRAFT | F-11 |
@@ -33,7 +33,7 @@
 | FUN-17 | Detect draw | DRAFT | F-17 |
 | FUN-18 | Select computer move | DRAFT | F-18 |
 | FUN-19 | Pick random move (easy) | DRAFT | F-19, F-14 |
-| FUN-20 | Compute minimax move (hard) | DRAFT | F-20, F-16, F-17 |
+| FUN-20 | Compute minimax move (hard) | DRAFT | F-20, F-16, F-17, F-14, F-12 |
 
 ### FUN-1 — Run game session
 
@@ -77,11 +77,11 @@ Test — a unit test asserts that after setup the board has nine empty cells and
 
 **Statement:**
 
-The system shall choose which side (human or computer) takes the first turn uniformly at random at the start of each game.
+The system shall choose which side (human or computer) takes the first turn uniformly at random at the start of each game; the side that takes the first turn plays X and the other side plays O.
 
 **Acceptance Criteria:**
 
-Over many games each side is selected first with approximately equal frequency; the selected side takes the first turn of that game.
+Over many games each side is selected first with approximately equal frequency; the selected side takes the first turn of that game and plays X, while the other side plays O.
 
 **Means of Compliance:**
 
@@ -91,7 +91,7 @@ Test — a statistical test runs many setups and asserts each side starts first 
 
 ### FUN-4 — Run turn loop
 
-**Status:** DRAFT | **Functions:** F-4
+**Status:** DRAFT | **Functions:** F-4, F-15
 
 **Statement:**
 
@@ -103,7 +103,7 @@ Turns alternate strictly between the two sides; after each applied move the boar
 
 **Means of Compliance:**
 
-Test — a scripted-game test drives a sequence of moves and asserts that turns alternate, each move is applied and evaluated, and the loop stops at the first win/draw without requesting further moves. The Controller turn loop obtains a move (CLI F-8 for the human, AI F-18 for the computer), applies it via Board place-mark (F-12), checks Rules win/draw (F-16/F-17), and switches sides between turns.
+Test — a scripted-game test drives a sequence of moves and asserts that turns alternate, each move is validated and applied, the board is evaluated, and the loop stops at the first win/draw without requesting further moves. The Controller turn loop obtains a move (CLI F-8 for the human, AI F-18 for the computer), validates it via the Rules legality check (F-15), applies it via Board place-mark (F-12), checks Rules win/draw (F-16/F-17), and switches sides between turns.
 
 ---
 
@@ -217,7 +217,7 @@ Test — a unit test on the cursor-update helper asserts each arrow moves the cu
 
 #### FUN-8.2 — Spacebar cell confirmation
 
-**Status:** DRAFT | **Functions:** F-22, F-15
+**Status:** DRAFT | **Functions:** F-22
 
 **Statement:**
 
@@ -229,7 +229,7 @@ Pressing space on an empty highlighted cell returns that cell as the move and en
 
 **Means of Compliance:**
 
-Test — a unit test asserts that space on an empty highlighted cell returns it and ends the loop, while space on an occupied cell does not confirm; Demonstration confirms the behaviour interactively. The CLI input loop (F-8) checks the highlighted cell for legality via the Rules validation (F-15); a legal cell ends the loop and is returned, while an illegal one is ignored.
+Test — a unit test asserts that space on an empty highlighted cell returns it and ends the loop, while space on an occupied cell does not confirm; Demonstration confirms the behaviour interactively. The CLI input loop (F-8) checks whether the highlighted cell is empty in the board it is already rendering; an empty cell ends the loop and is returned, while an occupied one is ignored. (Move legality is independently enforced by the Controller via the Rules check, FUN-4.)
 
 ---
 
@@ -433,7 +433,7 @@ Test — a unit test asserts the chosen cell is always empty and that, over many
 
 ### FUN-20 — Compute minimax move (hard)
 
-**Status:** DRAFT | **Functions:** F-20, F-16, F-17
+**Status:** DRAFT | **Functions:** F-20, F-16, F-17, F-14, F-12
 
 **Statement:**
 
@@ -445,7 +445,7 @@ On hard difficulty the computer never loses a game; it draws against perfect pla
 
 **Means of Compliance:**
 
-Test — a self-play and fixed-position test asserts the hard AI never loses: it draws against perfect play and wins when the opponent makes a losing error. The AI Opponent runs a minimax search over the game tree, scoring terminal positions via the Rules win/draw checks (F-16/F-17), and returns a move with the optimal score.
+Test — a self-play and fixed-position test asserts the hard AI never loses: it draws against perfect play and wins when the opponent makes a losing error. The AI Opponent runs a minimax search over the game tree, enumerating empty cells via Board (F-14) and simulating candidate moves on board copies via Board place-mark (F-12), scoring terminal positions via the Rules win/draw checks (F-16/F-17), and returns a move with the optimal score.
 
 ---
 
@@ -611,6 +611,6 @@ Board, Rules, and AI Opponent can be imported and exercised in unit tests with n
 
 **Means of Compliance:**
 
-Inspection — review (or an import-linter / dependency test) confirms Board, Rules and AI Opponent do not import the CLI module; Test — they are exercised in unit tests with no terminal interaction. Board and Rules are pure data/functions operating on a board passed in, the AI Opponent depends only on Rules, and all terminal interaction is confined to the CLI module, matching the Logical Design dependencies.
+Inspection — review (or an import-linter / dependency test) confirms Board, Rules and AI Opponent do not import the CLI module; Test — they are exercised in unit tests with no terminal interaction. Board and Rules are pure data/functions operating on a board passed in, the AI Opponent depends only on Board and Rules (never the CLI), and all terminal interaction is confined to the CLI module, matching the Logical Design dependencies.
 
 ---
