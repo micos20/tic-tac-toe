@@ -27,11 +27,12 @@ _REVERSE = "\x1b[7m"
 _RESET = "\x1b[0m"
 
 
-# @relation(FUN-6, scope=function)
 def prompt_difficulty(input_fn=input, output_fn=print) -> str:
     """Prompt for and read the difficulty, re-prompting on invalid input (F-6).
 
     Accepts ``easy``/``hard`` (and the shortcuts ``e``/``h``), case-insensitively.
+
+    @relation(FUN-6, scope=function)
     """
     while True:
         answer = input_fn("Choose difficulty - (e)asy or (h)ard: ").strip().lower()
@@ -42,9 +43,6 @@ def prompt_difficulty(input_fn=input, output_fn=print) -> str:
         output_fn("Please enter 'easy' or 'hard'.")
 
 
-# @relation(FUN-7, scope=function)
-# @relation(FUN-7.1, scope=function)
-# @relation(INT-3, scope=function)
 def render(board: Board, cursor: Optional[int] = None) -> str:
     """Format the board as a 3x3 text grid (F-7, INT-3).
 
@@ -53,6 +51,10 @@ def render(board: Board, cursor: Optional[int] = None) -> str:
     given, exactly that cell is bracketed (e.g. ``[X]``) and rendered in reverse
     video where supported, visually distinguishing it from every other cell
     (F-7.1, F-23).
+
+    @relation(FUN-7, scope=function)
+    @relation(FUN-7.1, scope=function)
+    @relation(INT-3, scope=function)
     """
     cells: List[str] = []
     for i, value in enumerate(board):
@@ -70,11 +72,12 @@ def render(board: Board, cursor: Optional[int] = None) -> str:
     return ("\n" + separator + "\n").join(rows)
 
 
-# @relation(FUN-8.1, scope=function)
 def move_cursor(cursor: int, key: str) -> int:
     """Return the new cursor index after an arrow ``key``, clamped at edges (F-8.1).
 
     A move that would leave the 3x3 grid is ignored and the cursor is unchanged.
+
+    @relation(FUN-8.1, scope=function)
     """
     row, col = divmod(cursor, SIZE)
     if key == keyboard.UP:
@@ -88,9 +91,6 @@ def move_cursor(cursor: int, key: str) -> int:
     return row * SIZE + col
 
 
-# @relation(FUN-8, scope=function)
-# @relation(FUN-8.2, scope=function)
-# @relation(INT-2, scope=function)
 def read_move(board: Board, read_key_fn=keyboard.read_key, output_fn=None) -> int:
     """Run the interactive cursor-input loop and return the confirmed cell (F-8).
 
@@ -98,6 +98,10 @@ def read_move(board: Board, read_key_fn=keyboard.read_key, output_fn=None) -> in
     the cursor with the arrow keys (F-21) and confirms the highlighted cell with
     the spacebar (F-22). Pressing space on an occupied cell is ignored; only a
     legal (empty) confirmed cell ends the loop and is returned (F-8.2).
+
+    @relation(FUN-8, scope=function)
+    @relation(FUN-8.2, scope=function)
+    @relation(INT-2, scope=function)
     """
     out = output_fn if output_fn is not None else _draw
     # Start the cursor on the first empty cell so confirmation is immediately valid.
@@ -117,9 +121,11 @@ def read_move(board: Board, read_key_fn=keyboard.read_key, output_fn=None) -> in
             # Occupied cell: ignore and keep navigating.
 
 
-# @relation(FUN-9, scope=function)
 def announce(outcome: str, output_fn=print) -> None:
-    """Print exactly one outcome message matching the game result (F-9)."""
+    """Print exactly one outcome message matching the game result (F-9).
+
+    @relation(FUN-9, scope=function)
+    """
     message = {
         HUMAN_WIN: "You win!",
         COMPUTER_WIN: "Computer wins!",
@@ -128,9 +134,11 @@ def announce(outcome: str, output_fn=print) -> None:
     output_fn(message)
 
 
-# @relation(FUN-10, scope=function)
 def prompt_replay(input_fn=input, output_fn=print) -> bool:
-    """Ask whether to play again; return the decision, re-prompting on bad input (F-10)."""
+    """Ask whether to play again; return the decision, re-prompting on bad input (F-10).
+
+    @relation(FUN-10, scope=function)
+    """
     while True:
         answer = input_fn("Play again? (y/n): ").strip().lower()
         if answer in ("y", "yes"):

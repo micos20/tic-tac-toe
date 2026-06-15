@@ -35,13 +35,14 @@ except ImportError:  # pragma: no cover - exercised on POSIX
     import tty
 
 
-# @relation(INT-2, scope=function)
-# @relation(NFU-1, scope=function)
 def read_key() -> str:
     """Block until a key is pressed and return its abstract token or character.
 
     Arrow keys map to UP/DOWN/LEFT/RIGHT, the spacebar to SPACE, Enter to ENTER.
     Ctrl+C raises :class:`KeyboardInterrupt` (INT-2).
+
+    @relation(INT-2, scope=function)
+    @relation(NFU-1, scope=function)
     """
     if _WINDOWS:
         return _read_key_windows()

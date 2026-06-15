@@ -19,14 +19,15 @@ HUMAN = "human"
 COMPUTER = "computer"
 
 
-# @relation(FUN-2, scope=function)
-# @relation(FUN-3, scope=function)
 def setup_game(rng: Optional[random.Random] = None):
     """Initialise a fresh game and choose the starting side at random (F-2, F-3).
 
     Returns ``(board, human_mark, computer_mark)``. The side that takes the first
     turn plays X; X always moves first, so the starting side is whichever was
     assigned X. Selection is uniform over {human, computer} (FUN-3).
+
+    @relation(FUN-2, scope=function)
+    @relation(FUN-3, scope=function)
     """
     chooser = rng or random
     board = board_module.new_board()  # F-11: nine empty cells, no residual state
@@ -36,13 +37,14 @@ def setup_game(rng: Optional[random.Random] = None):
     return board, "O", "X"
 
 
-# @relation(FUN-4, scope=function)
 def play_game(difficulty: str, rng: Optional[random.Random] = None) -> None:
     """Run one game's turn loop from setup to result announcement (F-4).
 
     Alternates turns starting with X, obtaining each move from the CLI (human) or
     the AI Opponent (computer), validating it via the Rules legality check (F-15),
     applying it via Board, re-rendering, and stopping at the first win or draw.
+
+    @relation(FUN-4, scope=function)
     """
     board, human_mark, computer_mark = setup_game(rng)
     active = "X"  # X always moves first
@@ -72,14 +74,15 @@ def play_game(difficulty: str, rng: Optional[random.Random] = None) -> None:
         active = computer_mark if active == human_mark else human_mark  # switch sides
 
 
-# @relation(FUN-1, scope=function)
-# @relation(FUN-5, scope=function)
-# @relation(INT-1, scope=function)
 def main() -> None:
     """Console entry point: run game sessions until the player declines (F-1, F-5, INT-1).
 
     Wraps each game in an outer replay loop. Difficulty is re-selected for every
     game. Ctrl+C (KeyboardInterrupt) exits cleanly at any prompt (INT-2).
+
+    @relation(FUN-1, scope=function)
+    @relation(FUN-5, scope=function)
+    @relation(INT-1, scope=function)
     """
     try:
         while True:

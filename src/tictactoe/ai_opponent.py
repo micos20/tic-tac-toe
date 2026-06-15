@@ -22,26 +22,28 @@ HARD = "hard"
 _OTHER = {"X": "O", "O": "X"}
 
 
-# @relation(FUN-18, scope=function)
 def select_move(board: Board, mark: str, difficulty: str, rng: Optional[random.Random] = None) -> int:
     """Select the computer's move for ``mark`` per ``difficulty`` (F-18).
 
     Dispatches to the random strategy (easy) or the minimax strategy (hard). The
     returned cell is always empty.
+
+    @relation(FUN-18, scope=function)
     """
     if difficulty == HARD:
         return _minimax_move(board, mark)
     return _random_move(board, rng)
 
 
-# @relation(FUN-19, scope=function)
 def _random_move(board: Board, rng: Optional[random.Random] = None) -> int:
-    """Pick a uniformly random empty cell (easy mode, F-19; reuses Board F-14)."""
+    """Pick a uniformly random empty cell (easy mode, F-19; reuses Board F-14).
+
+    @relation(FUN-19, scope=function)
+    """
     chooser = rng or random
     return chooser.choice(board_module.empty_cells(board))
 
 
-# @relation(FUN-20, scope=function)
 def _minimax_move(board: Board, mark: str) -> int:
     """Return an optimal move for ``mark`` via minimax (hard mode, F-20, NFU-4).
 
@@ -49,6 +51,8 @@ def _minimax_move(board: Board, mark: str) -> int:
     F-12), and scores terminal positions with the Rules win/draw checks
     (F-16/F-17). The tic-tac-toe tree is tiny, so exhaustive search returns well
     within the NFU-4 one-second bound.
+
+    @relation(FUN-20, scope=function)
     """
     best_score = None
     best_move = None

@@ -26,24 +26,30 @@ WIN_LINES = (
 )
 
 
-# @relation(FUN-15, scope=function)
 def is_legal(board: Board, index: int) -> bool:
-    """Return ``True`` iff ``index`` is in range and the cell is empty (F-15)."""
+    """Return ``True`` iff ``index`` is in range and the cell is empty (F-15).
+
+    @relation(FUN-15, scope=function)
+    """
     if not isinstance(index, int) or index < 0 or index >= CELL_COUNT:
         return False
     return board[index] == EMPTY
 
 
-# @relation(FUN-16, scope=function)
 def winner(board: Board) -> Optional[str]:
-    """Return the winning side (``"X"``/``"O"``) or ``None`` if no line is complete (F-16)."""
+    """Return the winning side (``"X"``/``"O"``) or ``None`` if no line is complete (F-16).
+
+    @relation(FUN-16, scope=function)
+    """
     for a, b, c in WIN_LINES:
         if board[a] != EMPTY and board[a] == board[b] == board[c]:
             return board[a]
     return None
 
 
-# @relation(FUN-17, scope=function)
 def is_draw(board: Board) -> bool:
-    """Return ``True`` iff the board is full and nobody has won (F-17)."""
+    """Return ``True`` iff the board is full and nobody has won (F-17).
+
+    @relation(FUN-17, scope=function)
+    """
     return winner(board) is None and EMPTY not in board
