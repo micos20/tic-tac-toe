@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tictactoe"
+version = "1.0.0"
+description = "A pure-Python, standard-library-only command-line Tic-Tac-Toe game (human vs. computer)."
+readme = "README.md"
+requires-python = ">=3.8"
+# NFU-2: the shipped game uses only the Python standard library — no runtime dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+# Dev-only tooling; not imported by the game itself.
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+# INT-1 / FUN-1: single no-argument console command.
+tictactoe = "tictactoe.game_controller:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
