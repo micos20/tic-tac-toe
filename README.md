@@ -203,6 +203,9 @@ pytest -q
 python -m tictactoe
 ```
 
+### Footer
+
+
 ### Linting / formatting
 
 The project has no mandatory linter configured; run your preferred tool (e.g. `ruff`, `black`)
